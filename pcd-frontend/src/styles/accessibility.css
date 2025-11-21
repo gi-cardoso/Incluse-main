@@ -1,0 +1,26 @@
+/* Estilos de acessibilidade mantidos: skip links e font-readable */
+
+/* Skip links para navegação por teclado */
+.skip-link {
+  position: absolute !important;
+  top: -40px !important;
+  left: 6px !important;
+  background: #000 !important;
+  color: #fff !important;
+  padding: 8px !important;
+  text-decoration: none !important;
+  z-index: 9999 !important;
+  border-radius: 0 0 4px 4px !important;
+}
+
+.skip-link:focus {
+  top: 0 !important;
+}
+
+/* Melhor legibilidade para disléxicos */
+.font-readable {
+  font-family: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+  line-height: 1.6;
+}
