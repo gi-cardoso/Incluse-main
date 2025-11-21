@@ -143,7 +143,7 @@ export default function CadastroCandidatoPage() {
     try {
       // build FormData to include optional files
       const fd = new FormData();
-      fd.append('nome', formData.nomeCompleto);
+      fd.append('nome', formData.nomeCompleto.trim());
       fd.append('cpf', formData.cpf);
       fd.append('telefone', formData.telefone);
       fd.append('email', formData.email);
@@ -151,6 +151,11 @@ export default function CadastroCandidatoPage() {
       fd.append('senha', formData.senha);
       if (fileCurriculo) fd.append('file', fileCurriculo);
       if (fileLaudo) fd.append('laudo', fileLaudo);
+
+      // debug: log FormData entries to browser console to inspect what will be sent
+      for (const entry of Array.from(fd.entries())) {
+        console.debug('[CadastroCandidato] formData entry:', entry[0], entry[1]);
+      }
 
       const created: any = await api.registerCandidatoWithFiles(fd);
       const candidatoId = created?.id;
