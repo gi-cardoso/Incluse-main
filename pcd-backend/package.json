@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "seed": "npx prisma db seed"
+    "seed": "ts-node prisma/seed.ts"
   },
   "keywords": [],
   "author": "",
